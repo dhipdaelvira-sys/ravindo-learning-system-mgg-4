@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAVINDO | Minggu 4: Generator Kapal & Sinkronisasi</title>
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #ff6d00;
+      --light: #e3f2fd;
+      --dark: #01579b;
+      --danger: #d32f2f;
+      --success: #2e7d32;
+      --text: #212121;
+      --bg: #f5f9ff;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(to right, var(--primary), var(--dark));
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin: 25px 0 15px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin: 20px 0 12px;
+      color: var(--dark);
+    }
+    p, ul, ol {
+      margin-bottom: 16px;
+    }
+    ul, ol {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .highlight {
+      background-color: #fff8e1;
+      padding: 16px;
+      border-left: 4px solid var(--secondary);
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .pillar {
+      display: flex;
+      gap: 16px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .pillar-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      border-top: 4px solid;
+    }
+    .head { border-color: #2196f3; }
+    .hand { border-color: #4caf50; }
+    .heart { border-color: #f44336; }
+    .habit { border-color: #9c27b0; }
+    .pillar-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    pre {
+      background: #263238;
+      color: #eeeeee;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+    .popup {
+      background: #e8f5e9;
+      border: 1px dashed #4caf50;
+      padding: 14px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .popup h5 {
+      color: #2e7d32;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .story {
+      background: #f9f9f9;
+      border-left: 4px solid var(--danger);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .story h4 {
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 RAVINDO MARITIME LEARNING SYSTEM</h1>
+      <p>Semester 1: Kelistrikan Dasar Kapal & Kontrol Automasi</p>
+      <h2>⚡ MINGGU 4: GENERATOR KAPAL & SINKRONISASI</h2>
+      <p><em>"Bagaimana Dua Generator Bisa Kerja Bareng Tanpa Rusak?"</em></p>
+    </header>
+
+    <main style="padding: 25px;">
+      <section>
+        <h2>1️⃣ IDENTITAS MODUL</h2>
+        <p><strong>Semester/Level:</strong> Semester 2 – Sistem Kelistrikan Kapal & Kontrol Automasi<br>
+        <strong>Minggu:</strong> 4 dari 16<br>
+        <strong>Judul Modul:</strong> Generator Kapal & Sinkronisasi<br>
+        <strong>Judul Sederhana:</strong> Cara Menyambung Dua Generator agar Tidak Bertengkar!<br>
+        <strong>Durasi Belajar Mandiri:</strong> 10 jam<br>
+        <strong>Durasi Kelas:</strong> 3 jam (simulasi + diskusi)</p>
+
+        <p><strong>Fokus Minggu Ini:</strong><br>
+        Kamu akan belajar **bagaimana generator kapal bekerja**, dan **cara menyambung dua generator secara aman** (sinkronisasi).</p>
+
+        <p><strong>Prasyarat:</strong><br>
+        - Sudah paham listrik dasar (Minggu 2)<br>
+        - Pernah lihat panel generator di kapal atau simulator</p>
+
+        <p><strong>Yang Akan Kamu Pelajari:</strong><br>
+        - Prinsip kerja generator diesel-elektrik<br>
+        - Parameter penting: frekuensi, tegangan, fasa<br>
+        - Proses sinkronisasi manual & otomatis<br>
+        - Pembagian beban aktif & reaktif</p>
+      </section>
+
+      <section>
+        <h2>2️⃣ TUJUAN PEMBELAJARAN</h2>
+        <p>Setelah minggu ini, kamu <strong>HARUS BISA:</strong></p>
+
+        <h3>A. Pengetahuan (Kamu TAHU):</h3>
+        <ol>
+          <li>Menjelaskan prinsip kerja generator kapal (diesel → listrik)</li>
+          <li>Menyebutkan 3 syarat sinkronisasi: <strong>tegangan sama, frekuensi sama, fasa sama</strong></li>
+          <li>Memahami perbedaan **beban aktif** (kW) dan **beban reaktif** (kVAR)</li>
+        </ol>
+
+        <h3>B. Keterampilan (Kamu BISA):</h3>
+        <ol>
+          <li>Melakukan simulasi sinkronisasi di simulator kelas</li>
+          <li>Membaca indikator sinkronoskop (jarum diam = siap sambung!)</li>
+          <li>Mengatur governor & AVR untuk bagi beban</li>
+        </ol>
+
+        <h3>C. Sikap (Kamu PEDULI):</h3>
+        <ol>
+          <li>Tidak terburu-buru saat proses sinkronisasi</li>
+          <li>Selalu pantau parameter sebelum tekan tombol "close"</li>
+          <li>Berani minta bantuan jika ragu</li>
+        </ol>
+
+        <h3>D. Kebiasaan (Kamu RUTIN):</h3>
+        <ol>
+          <li>Sebelum sinkronisasi: cek kondisi generator kedua</li>
+          <li>Setelah sinkron: catat pembagian beban di logbook</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3️⃣ THE 4 PILLARS OF LEARNING (HELD)</h2>
+        <div class="pillar">
+          <div class="pillar-card head">
+            <h4>🧠 HEAD (35%) - Kamu Harus PAHAM</h4>
+            <p><strong>Konsep Utama:</strong></p>
+            <pre>Generator = Mesin yang ubah gerak (diesel) → listrik
+
+Syarat Sinkronisasi:
+1. Tegangan (V) harus SAMA
+2. Frekuensi (Hz) harus SAMA
+3. Fasa harus SELARAS (tidak bertabrakan)
+
+Beban Aktif (kW) = Daya nyata (panas, gerak)
+Beban Reaktif (kVAR) = Daya semu (medan magnet)</pre>
+
+            <div class="popup">
+              <h5>💡 Info Teknis: Apa Itu Sinkronoskop?</h5>
+              <p>Sinkronoskop adalah alat berbentuk jam di panel generator.<br>
+              - Jika jarum berputar cepat → frekuensi beda<br>
+              - Jika jarum diam di angka 12 → frekuensi & fasa SAMA!<br>
+              - Saat itu, tekan tombol "close" untuk sambung.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card hand">
+            <h4>🔧 HAND (30%) - Kamu Harus BISA</h4>
+            <p><strong>Langkah Simulasi Sinkronisasi:</strong></p>
+            <pre>1. Nyalakan Generator 1 (utama)
+2. Siapkan Generator 2 (cadangan)
+3. Atur Governor → samakan frekuensi (50 Hz)
+4. Atur AVR → samakan tegangan (440V)
+5. Pantau sinkronoskop
+6. Saat jarum diam di 12 → tekan "CLOSE"
+7. Bagi beban dengan governor & AVR</pre>
+
+            <div class="popup">
+              <h5>⚠️ Peringatan Keselamatan</h5>
+              <p>Jika dipaksa sambung saat tidak sinkron:<br>
+              → Arus besar tiba-tiba<br>
+              → Generator bisa rusak permanen<br>
+              → Panel listrik bisa meledak!<br>
+              <strong>Sabar! Tunggu sampai sinkron sempurna.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-card heart">
+            <h4>❤️ HEART (20%) - Kamu Harus PEDULI</h4>
+            <p><strong>Sikap Profesional:</strong></p>
+            <pre>• Listrik tidak bisa dibohongi — data harus akurat
+• Kesalahan kecil di panel = bencana besar di kapal
+• Kerja tim: komunikasi dengan engineer lain wajib!
+• Jangan sombong: minta panduan senior saat pertama kali</pre>
+          </div>
+
+          <div class="pillar-card habit">
+            <h4>🔁 HABIT (15%) - Kamu Harus RUTIN</h4>
+            <p><strong>Rutinitas Operator:</strong></p>
+            <pre>☐ Sebelum shift: cek level oli & coolant generator
+☐ Saat sinkron: rekam parameter di logbook
+☐ Setelah operasi: bersihkan panel dari debu garam
+☐ Laporkan getaran atau suara aneh segera</pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4️⃣ MATERI INTI: GENERATOR ADALAH JANTUNG LISTRIK KAPAL</h2>
+        <p>Di kapal, **generator adalah jantung**. Jika mati, semua sistem berhenti: pompa, lampu, kemudi, komunikasi!</p>
+
+        <p>Kapal biasanya punya **2–4 generator**. Tapi mereka **tidak boleh jalan sendiri-sendiri**. Harus disambung (**sinkronisasi**) agar:</p>
+        <ul>
+          <li>Beban dibagi rata</li>
+          <li>Tidak ada yang kelebihan kerja</li>
+          <li>Ada cadangan jika satu rusak</li>
+        </ul>
+
+        <h3>Analogi Sederhana: Dua Truk Menarik Kapal</h3>
+        <p>Bayangkan kapal ditarik oleh dua truk:</p>
+        <ul>
+          <li>Jika truk A tarik kuat, truk B lemah → tali putus!</li>
+          <li>Jika truk A maju, truk B mundur → tabrakan!</li>
+          <li>Tapi jika dua-duanya tarik **sama kuat & arah sama** → lancar!</li>
+        </ul>
+        <p><strong>Sinkronisasi = pastikan dua generator "tarik bareng" dengan sempurna.</strong></p>
+
+        <div class="story">
+          <h4>❤️ Cerita Nyata: Generator Rusak karena Dipaksa Sinkron</h4>
+          <p><strong>Kejadian:</strong><br>
+          Taruna baru diminta bantu nyalakan generator cadangan. Dia buru-buru tekan "close" meski jarum sinkronoskop masih berputar. Terjadi **lonjakan arus besar** — kumparan generator terbakar, biaya perbaikan Rp 450 juta.</p>
+          <p><strong>Penyebab:</strong><br>
+          - Tidak sabar menunggu sinkron<br>
+          - Tidak minta pengawasan senior</p>
+          <p><strong>Pelajaran:</strong><br>
+          <strong>Sinkronisasi bukan lomba cepat — ini seni presisi.</strong><br>
+          Lebih baik lambat tapi aman, daripada cepat tapi rugi miliaran.</p>
+        </div>
+
+        <h3>Latihan di Kelas:</h3>
+        <p>Kamu akan pakai **simulator generator** untuk:<br>
+        - Latihan sinkronisasi manual<br>
+        - Amati perubahan beban saat bagi daya<br>
+        - Simulasi darurat: matikan satu generator, lihat respons sistem</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RAVINDO MARITIME LEARNING SYSTEM | Untuk Taruna yang Ingin Menghidupkan Kapal dengan Presisi</p>
+      <p>⚓ Generator yang Selaras = Kapal yang Tenang! 🔥</p>
+    </footer>
+  </div>
+</body>
+</html>
+
